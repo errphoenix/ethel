@@ -1151,6 +1151,7 @@ macro_rules! typed_part_tribuffer {
                     /// The `offset` must be in number of elements.
                     pub unsafe fn [< blit_ $part:lower _padded >]<T: Sized + Clone + Copy>(
                         &self,
+                        section: usize,
                         data: &[T],
                         offset: usize,
                         padding: usize
