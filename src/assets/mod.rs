@@ -11,7 +11,6 @@ use janus::{
 };
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
-use tracing::{Level, event};
 
 use crate::assets::pipe::{AssetMessage, AssetMessageRequestKind, AssetSyncMessage};
 
@@ -134,10 +133,7 @@ where
                 .send(AssetSyncMessage::Register { id, data: metadata })
                 .unwrap();
         }
-        event!(
-            Level::INFO,
-            "Register asset hash_id {id} from direct handle",
-        );
+        tracing::info!("Register: asset hash_id {id} from direct handle");
     }
 
     pub fn register<P: AsRef<Path>>(
@@ -158,9 +154,8 @@ where
                 .unwrap();
         }
 
-        event!(
-            Level::INFO,
-            "Register asset hash_id {id}, file path {}",
+        tracing::info!(
+            "Register: asset hash_id {id}, file path {}",
             path.as_ref().display()
         );
         self.assets.get(&id).unwrap()
@@ -173,7 +168,7 @@ where
             sync_pipe.send(AssetSyncMessage::Forget { id }).unwrap();
         }
 
-        event!(Level::INFO, "Unregister asset hash_id {id}");
+        tracing::info!("Unregister: asset hash_id {id}");
         self.assets.remove(&id)
     }
 
@@ -525,6 +520,12 @@ where
         let loaded = T::from_file(path, params)?;
         self.raw_resource = Some(loaded);
 
+        tracing::info!(
+            "Load to Memory: asset hash_id {} from file path {}",
+            self.id,
+            path.display()
+        );
+
         self.root_pipe
             .send(AssetMessage::Success {
                 reference_id: self.id,
@@ -559,6 +560,8 @@ where
         let raw_resource = self.raw_resource.as_ref().unwrap();
         let gpu_resource = raw_resource.upload_to_gpu(params)?;
         self.gpu_resource = Some(gpu_resource);
+
+        tracing::info!("Upload to GPU: asset hash_id {} ", self.id,);
 
         self.root_pipe
             .send(AssetMessage::Success {
@@ -597,6 +600,8 @@ where
 
         let gpu_resource = self.gpu_resource.take();
         drop(gpu_resource);
+
+        tracing::info!("Freed from GPU: asset hash_id {} ", self.id,);
 
         self.root_pipe
             .send(AssetMessage::Success {
@@ -637,6 +642,7 @@ where
     pub fn free_from_memory(&mut self) -> AssetResult<()> {
         let resource = self.take_from_memory()?;
         drop(resource);
+        tracing::info!("Freed from Memory: asset hash_id {} ", self.id,);
         Ok(())
     }
 }

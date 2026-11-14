@@ -337,22 +337,7 @@ impl<D: Sized, T: RenderHandler<D>> janus::context::Draw for Renderer<D, T> {
 
         #[cfg(debug_assertions)]
         {
-            #[allow(unused_assignments)]
-            let mut err = 0;
-            loop {
-                use tracing::Level;
-
-                err = unsafe { janus::gl::GetError() };
-                if err == 0 {
-                    break;
-                }
-
-                tracing::event!(
-                    name: "render.debug.gl_err",
-                    Level::DEBUG,
-                    "gl error: {err}"
-                );
-            }
+            janus::gl::exhaust_errors_log(Some("ethel-debug_assertions"));
         }
     }
 

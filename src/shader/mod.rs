@@ -8,7 +8,6 @@ use crate::state::data;
 use std::{hash::Hash, str::FromStr};
 
 use janus::{GlProperty, gl};
-use tracing::{Level, event};
 
 pub use glsl::{
     Glsl, GlslAlloc, GlslAttribute, GlslLib, GlslStorage, GlslStruct, GlslType, ShadingVersion,
@@ -126,11 +125,11 @@ pub fn compile_shader_unit_spirv_with_entrypoint<'r>(
             let log_contents = unsafe { std::ffi::CStr::from_ptr(SHADER_INFOLOG_BYTES.as_ptr()) }
                 .to_string_lossy();
 
-            event!(
-                name: "shader.unit.compile",
-                Level::ERROR,
-                r#"Failed to compile {shader_kind} shader (handle={}) from SPIR-V source:
-            {}"#, shader_obj, log_contents
+            tracing::info!(
+                "Failed to compile {} shader (handle={}) from SPIR-V source:\n{}",
+                shader_kind,
+                shader_obj,
+                log_contents
             );
 
             unsafe {
@@ -180,11 +179,11 @@ pub fn compile_shader_unit(
             let log_contents = unsafe { std::ffi::CStr::from_ptr(SHADER_INFOLOG_BYTES.as_ptr()) }
                 .to_string_lossy();
 
-            event!(
-                name: "shader.unit.compile",
-                Level::ERROR,
-                r#"Failed to compile {shader_kind} shader (handle={}) from source:
-            {}"#, shader_obj, log_contents
+            tracing::info!(
+                "Failed to compile {} shader (handle={}) from source:\n{}",
+                shader_kind,
+                shader_obj,
+                log_contents
             );
 
             unsafe {

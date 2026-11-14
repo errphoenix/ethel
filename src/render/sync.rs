@@ -13,7 +13,6 @@ pub struct SyncBarrier {
 pub struct SyncState {
     locks: AtomicU8,
 }
-
 impl SyncBarrier {
     pub fn new() -> Self {
         Self {
@@ -50,7 +49,6 @@ impl SyncBarrier {
         self.fences[index] = Some(fence);
     }
 }
-
 impl Drop for SyncBarrier {
     fn drop(&mut self) {
         self.fences
@@ -61,7 +59,7 @@ impl Drop for SyncBarrier {
             });
     }
 }
-
+#[allow(unused)]
 impl SyncState {
     pub fn new() -> Self {
         Self {
