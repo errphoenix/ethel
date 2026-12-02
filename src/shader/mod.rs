@@ -179,8 +179,21 @@ pub fn compile_shader_unit(
             let log_contents = unsafe { std::ffi::CStr::from_ptr(SHADER_INFOLOG_BYTES.as_ptr()) }
                 .to_string_lossy();
 
+            let indexed_source = {
+                let mut out = String::with_capacity(source.len());
+                for (i, line) in source.lines().enumerate() {
+                    out.push_str("#");
+                    out.push_str(&(i + 1).to_string());
+                    out.push_str("==");
+                    out.push_str(line);
+                    out.push_str("\n");
+                }
+                out
+            };
+
             tracing::info!(
-                "Failed to compile {} shader (handle={}) from source:\n{}",
+                "Failed to compile {} shader (handle={}) from source:\n{}
+                \n\nShader source:\n{indexed_source}",
                 shader_kind,
                 shader_obj,
                 log_contents

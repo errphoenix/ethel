@@ -12,6 +12,10 @@ impl Id {
         Self(index)
     }
 
+    pub const fn as_int(self) -> u32 {
+        self.0
+    }
+
     pub const fn is_null(self) -> bool {
         self.0 == 0
     }

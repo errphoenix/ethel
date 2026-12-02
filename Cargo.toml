@@ -3,7 +3,12 @@ name = "ethel"
 version = "0.2.0"
 edition = "2024"
 
+[workspace]
+resolver = "3"
+members = ["ethel-macros"]
+
 [dependencies]
+ethel-macros = { path = "ethel-macros" }
 crossbeam = { version = "0.8.4", features = ["crossbeam-channel"], optional = true }
 glam = "=0.31.0"
 image = { version = "0.25.10", optional = true }
@@ -17,13 +22,6 @@ serde = { version = "1.0.228", optional = true, features = ["derive"] }
 sysinfo = { version = "0.38.4", optional = true }
 thiserror = { version = "2.0.18", optional = true }
 tracing = "0.1.44"
-
-[dev-dependencies]
-criterion = "0.8.1"
-
-[[bench]]
-name = "column"
-harness = false
 
 [features]
 default = []
