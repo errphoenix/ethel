@@ -3,7 +3,6 @@ pub mod hash;
 pub mod table;
 
 pub use column::{ArrayColumn, IndexArrayColumn, ParallelIndexArrayColumn};
-pub use table::Table;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct IndirectIndex {

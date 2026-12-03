@@ -1,7 +1,4 @@
-use std::{
-    time::{Duration, Instant},
-    u32,
-};
+use std::time::{Duration, Instant};
 
 use janus::StringHash;
 use serde::{Deserialize, Serialize};

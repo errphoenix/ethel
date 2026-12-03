@@ -10,7 +10,7 @@
   Each field may be marked with the `#[borrowed]` attribute to borrow in the generated getters rather than
   copy or clone (for `borrowed` fields, a `<field_name>_owned` getter is generated in addition), in types 
   where cloning may be expensive. By default, without `borrowed`, all types are treated as `Copy`.  
-  The old macro, `table_spec!`, has been removed.  
+  The old macro, `table_spec!`, has been removed, and has effectively been superseded by the `Table` derive.  
   This is a breaking change.
 
 ### Changed
