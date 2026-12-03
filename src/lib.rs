@@ -6,6 +6,8 @@ pub mod state;
 
 pub use prelude::*;
 
+pub use ethel_macros::Table;
+
 #[cfg(feature = "profile")]
 pub mod profile;
 

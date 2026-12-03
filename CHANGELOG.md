@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- New `Table` declaration macro with `#[derive(Table)]` proc_macro.  
+  `Table` should be derived on an "item" struct: each field of type `T` will correspond to a table row of 
+  `Vec<T>`, with the same name as the field.  
+  Each field may be marked with the `#[borrowed]` attribute to borrow in the generated getters rather than
+  copy or clone (for `borrowed` fields, a `<field_name>_owned` getter is generated in addition), in types 
+  where cloning may be expensive. By default, without `borrowed`, all types are treated as `Copy`.  
+  The old macro, `table_spec!`, has been removed.  
+  This is a breaking change.
+
+### Changed
+
+- Refactor crate architecture to use cargo workspaces for `ethel_macros` proc_macro lib crate
+
 ## v0.2.0 - 2026/11/13
 
 ### Added

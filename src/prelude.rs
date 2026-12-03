@@ -26,7 +26,7 @@ pub use crate::state::{
     InputEvent, State,
     camera::{Orbital, ViewPoint},
     data::{
-        Column, DirectIndex, IndirectIndex, SparseSlot, Table,
+        Column, DirectIndex, IndirectIndex, SparseSlot,
         hash::{Cell, FxLsSpatialHash, FxSpatialHash, SpatialHash, SpatialResolution},
     },
 };

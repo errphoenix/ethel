@@ -175,24 +175,33 @@ pub trait Column<T: Default>: SparseSlot + Default {
     /// The total length of the contiguous data (SoA's).
     fn len(&self) -> usize;
 
-    /// Solve the given indirect index.
+    /// Try solving the given indirect index.
     ///
     /// The returned direct index is not a stable index and will change
     /// depending on the internal memory layout of the Column.
     #[inline]
-    fn solve_indirect(&self, slot: IndirectIndex) -> Option<DirectIndex> {
-        if let Some(index) = self.slots_map().get(slot.as_index()).copied() {
-            if index.generation == slot.generation {
+    fn try_solve(&self, indirect: IndirectIndex) -> Option<DirectIndex> {
+        if let Some(index) = self.slots_map().get(indirect.as_index()).copied() {
+            if index.generation == indirect.generation {
                 return Some(index);
             }
 
             #[cfg(debug_assertions)]
             eprintln!(
-                "Column (debug): direct index of handle {slot:?} was present ({index:?}) but the generation is incompatible."
+                "Column (debug): direct index of handle {indirect:?} was present ({index:?}) but the generation is incompatible."
             )
         }
 
         None
+    }
+
+    /// Solve the given indirect index, or panic.
+    ///
+    /// The returned direct index is not a stable index and will change
+    /// depending on the internal memory layout of the Column.
+    #[inline]
+    fn solve(&self, indirect: IndirectIndex) -> DirectIndex {
+        self.try_solve(indirect).expect("invalid column handle")
     }
 
     /// Solve the given indirect index.
@@ -211,10 +220,10 @@ pub trait Column<T: Default>: SparseSlot + Default {
     /// the bounds of the table.
     /// Otherwise, the function will produce undefined behaviour.
     #[inline]
-    unsafe fn solve_indirect_unchecked(&self, slot: IndirectIndex) -> DirectIndex {
+    unsafe fn solve_unchecked(&self, indirect: IndirectIndex) -> DirectIndex {
         // SAFETY: the caller must ensure that `slot` is always a valid index
         //         within bounds
-        unsafe { *self.slots_map().get_unchecked(slot.as_index()) }
+        unsafe { *self.slots_map().get_unchecked(indirect.as_index()) }
     }
 
     /// Mark the given indirect index as free.
