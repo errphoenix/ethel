@@ -1,4 +1,3 @@
-use core::f32;
 use std::ops::Range;
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -221,7 +220,7 @@ impl RotationLimits {
     pub const DEFAULT_YAW_LIMIT: Range<f32> = f32::NEG_INFINITY..f32::INFINITY;
     pub const DEFAULT_PITCH_LIMIT: Range<f32> = -Self::PITCH_LIMIT_90_DEG..Self::PITCH_LIMIT_90_DEG;
 
-    const PITCH_LIMIT_90_DEG: f32 = f32::consts::FRAC_PI_2 - 0.5;
+    const PITCH_LIMIT_90_DEG: f32 = std::f32::consts::FRAC_PI_2 * 0.5;
 
     pub fn new(yaw: Range<f32>, pitch: Range<f32>) -> Self {
         Self { yaw, pitch }

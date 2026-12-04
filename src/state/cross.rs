@@ -49,10 +49,9 @@ impl<Storage> Boundary<Storage> {
 
     pub fn advance_section(&self) {
         self.working_section
-            .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |byte| {
-                Some(StorageSection::from_byte(byte).next() as u8)
-            })
-            .expect("function never returns None");
+            .update(Ordering::SeqCst, Ordering::SeqCst, |byte| {
+                StorageSection::from_byte(byte).next() as u8
+            });
     }
 
     pub fn sync_cache(&self) -> &SyncState {
