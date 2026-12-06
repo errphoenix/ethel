@@ -1164,7 +1164,7 @@ macro_rules! typed_part_tribuffer {
                         offset: usize,
                         padding: usize
                     ) {
-                        let offset = std::mem::size_of::<T>() * offset;
+                        let offset = (std::mem::size_of::<T>() + padding) * offset;
                         unsafe {
                             self.0.blit_part_padded(
                                 section,
