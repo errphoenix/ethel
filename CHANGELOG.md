@@ -17,6 +17,10 @@
 
 - Refactor crate architecture to use cargo workspaces for `ethel_macros` proc_macro lib crate
 
+### Fixed
+
+- Corrected generation handling of moved index during swap-remove of table's `free()` operation, causing stale indices
+
 ## v0.2.0 - 2026/11/13
 
 ### Added
