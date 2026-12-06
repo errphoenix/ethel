@@ -348,7 +348,7 @@ fn table_impl(item: &syn::Ident, vis: &syn::Visibility, rows: &[Row]) -> proc_ma
                 let direct = self.solve(indirect).as_index();
                 #item_ref {
                     #(
-                        #row_names: &self.#row_names[indirect.as_index()]
+                        #row_names: &self.#row_names[direct]
                     ),*
                 }
             }
@@ -357,7 +357,7 @@ fn table_impl(item: &syn::Ident, vis: &syn::Visibility, rows: &[Row]) -> proc_ma
                 let direct = self.solve(indirect).as_index();
                 #item_mut {
                     #(
-                        #row_names: &mut self.#row_names[indirect.as_index()]
+                        #row_names: &mut self.#row_names[direct]
                     ),*
                 }
             }
@@ -366,7 +366,7 @@ fn table_impl(item: &syn::Ident, vis: &syn::Visibility, rows: &[Row]) -> proc_ma
                 let direct = self.solve(indirect).as_index();
                 #item_ref {
                     #(
-                        #row_names: unsafe { self.#row_names.get_unchecked(indirect.as_index()) }
+                        #row_names: unsafe { self.#row_names.get_unchecked(direct) }
                     ),*
                 }
             }
@@ -375,7 +375,7 @@ fn table_impl(item: &syn::Ident, vis: &syn::Visibility, rows: &[Row]) -> proc_ma
                 let direct = unsafe { self.solve_unchecked(indirect) }.as_index();
                 #item_mut {
                     #(
-                        #row_names: unsafe { self.#row_names.get_unchecked_mut(indirect.as_index()) }
+                        #row_names: unsafe { self.#row_names.get_unchecked_mut(direct) }
                     ),*
                 }
             }
@@ -385,7 +385,7 @@ fn table_impl(item: &syn::Ident, vis: &syn::Visibility, rows: &[Row]) -> proc_ma
                 let direct = self.solve(indirect).as_index();
                 let item = #item {
                     #(
-                        #row_names: std::mem::take(&mut self.#row_names[indirect.as_index()])
+                        #row_names: std::mem::take(&mut self.#row_names[direct])
                     ),*
                 };
                 self.free(indirect);
