@@ -925,6 +925,10 @@ impl<const PARTS: usize> PartitionedTriBuffer<PARTS> {
     ///
     /// A `partition` represents a contiguous stream of data of the same time.
     ///
+    /// The given `padding` is reflected onto the offset aswell: an offset `N`
+    /// with padding `P` would set the real byte offset at
+    /// `N * (size_of::<T> + P)`.
+    ///
     /// Note that this will update the internal length of the `partition`,
     /// which includes `offset`: (`offset + size_of(T) * data.length`)
     ///
@@ -1147,6 +1151,10 @@ macro_rules! typed_part_tribuffer {
 
                     /// Blit `data` to its partition on the buffer starting
                     /// from the specified `offset` with a `padding`.
+                    ///
+                    /// The given `padding` is reflected onto the offset aswell: an offset `N`
+                    /// with padding `P` would set the real byte offset at
+                    /// `N * (size_of::<T> + P)`.
                     ///
                     /// The `offset` must be in number of elements.
                     pub unsafe fn [< blit_ $part:lower _padded >]<T: Sized + Clone + Copy>(

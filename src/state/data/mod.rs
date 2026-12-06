@@ -157,7 +157,7 @@ pub trait SparseSlot: Default {
             // the stability of this data structure depends entirely on
             // replacing this dummy value with a real one before other
             // operations and avoiding "forgetting" this UNTRACKED empty slot.
-            // this is done properly by Column::put.
+            // this is done by all of ethel's types that impl `Column::insert`.
             self.slots_map_mut().push(DirectIndex::default());
             new_index
         }

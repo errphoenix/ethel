@@ -448,15 +448,7 @@ where
     /// # Panic
     /// Or if `offset` is greater or equal to the buffer's internal length.
     pub fn bind_shader_storage(&self, ssbo_index: u32, offset: u32) {
-        #[cfg(debug_assertions)]
-        {
-            let ssbo_align =
-                unsafe { janus::gl::GL_SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT } as usize;
-            assert_eq!(self.capacity % ssbo_align, 0)
-        }
-
         let base_length = self.capacity as u32;
-
         assert!(
             base_length >= offset,
             "offset cannot be greater or equal to buffer length {base_length}"
