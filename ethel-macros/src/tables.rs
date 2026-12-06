@@ -173,13 +173,18 @@ fn table_impl(item: &syn::Ident, vis: &syn::Visibility, rows: &[Row]) -> proc_ma
                 let contiguous_index = contiguous_slot.as_index();
                 let last_index = self.handles.len() - 1;
 
+                let Some(&last_owner) = self.handles.last() else { return };
+
                 let last_owner = *self.handles.last().unwrap();
 
                 self.indices[slot.as_index()] = contiguous_slot.next_generation();
 
                 // do not reassign slot if we are freeing last
                 if contiguous_index != last_index {
-                    self.indices[last_owner.as_index()] = contiguous_slot;
+                    self.indices[last_owner.as_index()] = ethel::state::data::DirectIndex::from_index(
+                        contiguous_index,
+                        last_owner.generation(),
+                    );
                 }
 
                 self.handles.swap_remove(contiguous_index);
